@@ -14,12 +14,18 @@
     "logs": "pm2 logs silver-arcade-server",
     "monit": "pm2 monit",
     "test:optimization": "node test_optimization.js",
-    "analyze:indexes": "node -e \"require('./test_optimization.js').testOptimizations().catch(console.error)\""
+    "analyze:indexes": "node -e \"require('./test_optimization.js').testOptimizations().catch(console.error)\"",
+    "loadtest:artillery": "artillery run loadtest/artillery-config.yml",
+    "loadtest:k6": "k6 run loadtest/k6-script.js",
+    "loadtest:concurrent": "node loadtest/concurrent-test.js",
+    "loadtest:ui": "cd loadtest/ui && npm run dev",
+    "loadtest:monitor": "node loadtest/monitoring/server-monitor.js start"
   },
   "author": "suman saha",
   "license": "ISC",
   "dependencies": {
     "async-handler": "^0.0.3",
+    "axios": "^1.13.2",
     "bcryptjs": "^3.0.2",
     "body-parser": "^2.2.0",
     "bull": "^4.16.5",
@@ -38,7 +44,7 @@
     "jsonwebtoken": "^9.0.2",
     "jspdf": "^3.0.3",
     "mongoose": "^8.16.5",
-    "multer": "^2.0.2",
+    "multer": "^1.4.5-lts.1",
     "nodemailer": "^7.0.5",
     "nodemon": "^3.1.10",
     "redis": "^5.9.0",
@@ -48,6 +54,7 @@
     "trim-request": "^1.0.6"
   },
   "devDependencies": {
+    "artillery": "^2.0.8",
     "pm2": "^6.0.13"
   }
 }
